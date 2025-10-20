@@ -1,0 +1,57 @@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ctx = document.getElementById('categoryChart');
+  if (!ctx) return; // no chart element found
+
+  // ✅ Safely convert Jinja dict into JS object
+  const categoriesData = JSON.parse('{{ categories | tojson | safe }}');
+  const labels = Object.keys(categoriesData);
+  const values = Object.values(categoriesData);
+
+  console.log("Chart Labels:", labels);
+  console.log("Chart Values:", values);
+
+  // ✅ Initialize Chart.js
+  new Chart(ctx, {
+    type: 'pie',
+    data: {
+      labels: labels,
+      datasets: [{
+        data: values,
+        backgroundColor: [
+          'rgba(255, 99, 132, 0.7)',
+          'rgba(54, 162, 235, 0.7)',
+          'rgba(255, 206, 86, 0.7)',
+          'rgba(75, 192, 192, 0.7)',
+          'rgba(153, 102, 255, 0.7)',
+          'rgba(255, 159, 64, 0.7)',
+          'rgba(255, 99, 255, 0.7)',
+          'rgba(0, 204, 102, 0.7)',
+        ],
+        borderColor: '#fff',
+        borderWidth: 2
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: { color: '#222', font: { size: 14 } }
+        },
+        title: {
+          display: true,
+          text: 'Expense Breakdown by Category',
+          font: { size: 18, weight: 'bold' }
+        }
+      }
+    }
+  });
+});
+</script>
+{% endblock %}
+
+<div class="chart-container" style="width: 400px; margin: auto;">
+  <canvas id="categoryChart"></canvas>
+</div>

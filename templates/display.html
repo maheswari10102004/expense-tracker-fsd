@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}All Expenses | Expense Tracker{% endblock %}
+{% block content %}
+<h2 class="mb-4 text-center">All Recorded Expenses</h2>
+<div class="card shadow-sm p-4">
+  <table class="table table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Amount (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for expense in expenses %}
+      <tr>
+        <td>{{ expense.date.strftime('%Y-%m-%d') }}</td>
+        <td>{{ expense.category }}</td>
+        <td>{{ expense.description }}</td>
+        <td>{{ "%.2f"|format(expense.amount) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

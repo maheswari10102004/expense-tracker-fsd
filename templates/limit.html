@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Set Limit | Expense Tracker{% endblock %}
+{% block content %}
+<div class="card shadow-lg p-4 mx-auto mt-4" style="max-width: 450px;">
+  <h3 class="text-center mb-3 text-danger">Set Monthly Limit</h3>
+  <form method="POST">
+    <div class="mb-3">
+      <label class="form-label">Monthly Limit (₹)</label>
+      <input type="number" step="0.01" name="limit" class="form-control" placeholder="Enter your monthly budget" required>
+    </div>
+    <button type="submit" class="btn btn-danger w-100">Save Limit</button>
+  </form>
+
+  {% if current_limit %}
+  <div class="alert alert-info mt-3">
+    Current Limit: ₹{{ current_limit }}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

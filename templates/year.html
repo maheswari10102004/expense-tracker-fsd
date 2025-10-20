@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Yearly Summary | Expense Tracker{% endblock %}
+{% block content %}
+
+<h2 class="text-center mb-4">This Year's Expenses</h2>
+
+<!-- Chart Section -->
+<div class="card shadow-sm p-4 mb-4">
+  <canvas id="yearChart"></canvas>
+</div>
+
+<!-- Expense Table -->
+<div class="card shadow-sm p-4">
+  <table class="table table-hover">
+    <thead class="table-dark">
+      <tr>
+        <th>Month</th>
+        <th>Total (₹)</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for month, total_amt in monthly_data.items() %}
+      <tr>
+        <td>{{ month }}</td>
+        <td>{{ "%.2f"|format(total_amt) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <h5 class="mt-3 text-end text-success">
+    Total This Year: ₹{{ "%.2f"|format(year_total) }}
+  </h5>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const ctx = document.getElementById('yearChart');
+  if (!ctx) return;
+
+  // ✅ Proper JSON-safe conversion
+  const labels = JSON.parse('{{ monthly_data.keys() | list | tojson | safe }}');
+  const values = JSON.parse('{{ monthly_data.values() | list | tojson | safe }}');
+
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: '₹ Spent Each Month',
+        data: values,
+        borderColor: 'rgba(255, 99, 132, 1)',
+        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+        fill: true,
+        tension: 0.3,
+        borderWidth: 2,
+        pointBackgroundColor: 'rgba(255, 99, 132, 1)'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        title: {
+          display: true,
+          text: "Yearly Expense Overview",
+          font: { size: 18, weight: 'bold' }
+        },
+        legend: {
+          display: true,
+          position: 'bottom',
+          labels: { color: '#333' }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: { color: '#333' }
+        },
+        x: {
+          ticks: { color: '#333' }
+        }
+      }
+    }
+  });
+});
+</script>
+
+{% endblock %}
